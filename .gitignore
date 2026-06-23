@@ -1,0 +1,28 @@
+# Build outputs
+/build/
+*/build/
+*.apk
+*.aab
+*.aar
+*.ap_
+
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# Android Studio
+*.iml
+.idea/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# NDK outputs (keep in releases)
+libs/
+obj/

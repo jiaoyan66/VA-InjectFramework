@@ -1,0 +1,55 @@
+apply plugin: 'com.android.application'
+
+repositories {
+    mavenCentral()
+    google()
+}
+
+android {
+    namespace 'io.virtualapp'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "io.virtualapp"
+        minSdk 21
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'src/main/AndroidManifest.xml'
+            java.srcDirs = ['src/main/java']
+            res.srcDirs = ['src/main/res']
+            assets.srcDirs = ['src/main/assets']
+            jniLibs.srcDirs = ['libs']
+        }
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation project(':lib')
+    implementation 'androidx.appcompat:appcompat:1.4.2'
+    implementation 'com.google.android.material:material:1.6.1'
+    implementation 'androidx.recyclerview:recyclerview:1.2.1'
+    implementation 'androidx.viewpager:viewpager:1.0.0'
+    implementation 'androidx.fragment:fragment:1.5.7'
+    implementation 'androidx.percentlayout:percentlayout:1.0.0'
+    implementation 'androidx.collection:collection:1.2.0'
+    implementation 'androidx.core:core:1.9.0'
+    implementation 'androidx.multidex:multidex:2.0.1'
+    // 第三方库
+    implementation 'com.nineoldandroids:library:2.4.0'
+    implementation 'org.jdeferred:jdeferred-android-aar:1.2.6'
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+}
